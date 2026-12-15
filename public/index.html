@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#2b1008">
+<meta name="description" content="Alta Cúpula Moda Feminina — elegância, estilo e atendimento em Uberlândia.">
+<link rel="icon" type="image/jpeg" href="logo-alta-cupula.jpg">
+<title>Alta Cúpula | Moda Feminina</title>
+<style>
+:root{--brown:#2b1008;--brown2:#4a2111;--gold:#c99b5d;--cream:#f8f4ee;--ink:#211914;--muted:#786d64}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);font-family:Arial,Helvetica,sans-serif;background:#fff}
+a{color:inherit}.top{background:#21100a;color:#e9d2b0;text-align:center;padding:10px 14px;font-size:11px;letter-spacing:2px}
+header{background:#fff;border-bottom:1px solid #eee6dc}.nav{max-width:1180px;margin:auto;padding:16px 22px;display:flex;align-items:center;justify-content:space-between;gap:22px}.logo{display:block}.logo img{display:block;width:82px;height:82px;object-fit:contain}nav{display:flex;gap:28px}nav a{text-decoration:none;font-size:13px;color:#4b4038}nav a:hover{color:#a8783d}
+.hero{max-width:1500px;margin:0 auto;padding:22px}.hero img{width:100%;height:auto;display:block;border-radius:3px}
+.intro{padding:54px 20px;text-align:center;background:var(--cream)}.eyebrow{color:#a77a43;font-size:11px;letter-spacing:3px;text-transform:uppercase}.intro h1{font:normal clamp(30px,4vw,46px)/1.2 Georgia,serif;margin:14px 0;color:var(--brown)}.intro p{max-width:650px;margin:0 auto;color:var(--muted);line-height:1.8;font-size:15px}
+.links{display:flex;justify-content:center;flex-wrap:wrap;gap:14px;margin-top:25px}.btn{display:inline-block;padding:14px 23px;text-decoration:none;letter-spacing:1px;text-transform:uppercase;font-size:11px;background:var(--gold);color:#21140b;border:1px solid var(--gold)}.btn.alt{background:transparent;color:var(--brown);border-color:var(--brown)}
+.stock{max-width:900px;margin:0 auto;padding:68px 22px;text-align:center}.stock h2{font:normal 36px Georgia,serif;color:var(--brown);margin:12px 0}.stock p{color:var(--muted);line-height:1.8}.empty{margin:28px auto 0;padding:30px 20px;border:1px solid #e8ded1;background:#fffaf4;max-width:620px;color:#76695e}.empty strong{display:block;color:var(--brown);font:normal 24px Georgia,serif;margin-bottom:8px}
+footer{background:#21100a;color:#e8d7c1;padding:36px 22px;text-align:center}footer img{width:74px;height:74px;object-fit:contain;margin-bottom:12px}footer p{font-size:13px;line-height:1.8;color:#c8b6a0}footer a{color:#e8c58e;text-decoration:none;margin:0 9px;font-size:13px}.copy{margin-top:20px;color:#a89581;font-size:11px}
+@media(max-width:650px){.nav{padding:12px 16px}.logo img{width:66px;height:66px}nav{gap:13px}nav a{font-size:11px}.hero{padding:10px}.intro{padding:42px 18px}.stock{padding:52px 18px}}
+</style></head>
+<body>
+<div class="top">ALTA CÚPULA · MODA FEMININA · UBERLÂNDIA - MG</div>
+<header><div class="nav"><a class="logo" href="#inicio" aria-label="Alta Cúpula"><img src="logo-alta-cupula.jpg" alt="Logo original Alta Cúpula Moda Feminina"></a><nav><a href="#inicio">Início</a><a href="#estoque">Estoque</a><a href="#contato">Contato</a></nav></div></header>
+<main id="inicio">
+<section class="hero" aria-label="Banner Alta Cúpula"><img src="banner-alta-cupula.jpg" alt="Banner Alta Cúpula Moda Feminina com a logo original"></section>
+<section class="intro"><div class="eyebrow">Alta Cúpula Moda Feminina</div><h1>Vista sua melhor versão.</h1><p>Elegância, estilo e personalidade em cada detalhe. Acompanhe nossas novidades e fale diretamente com a loja.</p><div class="links"><a class="btn" href="https://www.instagram.com/altacupula.modafeminina/" target="_blank" rel="noopener">Instagram da loja</a><a class="btn alt" href="https://wa.me/5534999360001" target="_blank" rel="noopener">Atendimento pelo WhatsApp</a></div></section>
+<section class="stock" id="estoque"><div class="eyebrow">Nossa seleção</div><h2>Peças disponíveis</h2><p>Confira as novidades da Alta Cúpula. Para reservar, escolha a peça e fale conosco pelo WhatsApp.</p><div id="catalogo" class="catalogo"><div class="empty">Carregando nosso catálogo...</div></div></section>
+<style>
+.catalogo{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px;margin-top:26px;text-align:left}
+.produto{border:1px solid #e8ded1;background:#fffaf4;border-radius:8px;overflow:hidden}
+.produto img{width:100%;aspect-ratio:4/5;object-fit:cover;background:#eee}
+.produto .info{padding:14px}.produto h3{font:20px Georgia,serif;color:var(--brown);margin:0 0 8px}
+.produto p{font-size:13px;margin:6px 0}.produto .valor{font-weight:bold;color:#7a4c21;font-size:17px}
+.produto button{margin-top:10px;padding:11px 14px;border:0;background:var(--brown);color:#fff;border-radius:5px}
+</style>
+<script>
+(async function(){
+ const area=document.getElementById('catalogo');
+ const brl=v=>Number(v||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+ const safe=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ try{
+  const r=await fetch('/api/store-products'); const d=await r.json();
+  const items=(d.products||[]).filter(p=>Number(p.quantidade||0)>0);
+  if(!items.length){area.innerHTML='<div class="empty"><strong>Nenhum produto disponível no momento</strong>Estamos preparando as novidades. Fale conosco pelo WhatsApp.</div>';return;}
+  area.innerHTML=items.map(p=>`<article class="produto">${p.imagem_principal?`<img src="${safe(p.imagem_principal)}" alt="${safe(p.nome)}">`:'<div style="aspect-ratio:4/5;background:#eee8df"></div>'}<div class="info"><h3>${safe(p.nome)}</h3><p>${safe(p.descricao||'')}</p><p>${safe(p.tamanho||'')}${p.cor?' · '+safe(p.cor):''}</p><div class="valor">${brl(p.preco_promocional||p.preco)}</div><button onclick="window.open('https://wa.me/5534999360001?text='+encodeURIComponent('Olá! Tenho interesse em '+${JSON.stringify('') }+'${safe(p.nome)}. Poderia me ajudar?'),'_blank')">Consultar pelo WhatsApp</button></div></article>`).join('');
+ }catch(e){area.innerHTML='<div class="empty">Nosso catálogo está temporariamente indisponível. Fale conosco pelo WhatsApp.</div>';}
+})();
+</script>
+</main>
+<footer id="contato"><img src="logo-alta-cupula.jpg" alt="Alta Cúpula"><p>Moda feminina · Uberlândia - Minas Gerais</p><p><a href="https://www.instagram.com/altacupula.modafeminina/" target="_blank" rel="noopener">@altacupula.modafeminina</a><a href="https://wa.me/5534999360001" target="_blank" rel="noopener">WhatsApp da loja</a></p><div class="copy">© 2026 Alta Cúpula Moda Feminina. Todos os direitos reservados.</div></footer>
+</body></html>
